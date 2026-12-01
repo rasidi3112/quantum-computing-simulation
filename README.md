@@ -1,4 +1,5 @@
 <h1 align="center">Mini Quantum Lab 2.0</h1>
+<p align="center"><a href="https://repospin.dev/r/rasidi3112/quantum-computing-simulation"><img src="https://repospin.dev/badge.svg" alt="Try it live"></a></p>
 
 <p align="center">
   <b>An interactive, tested quantum-computing simulator for learning</b><br>

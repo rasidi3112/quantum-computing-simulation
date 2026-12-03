@@ -322,6 +322,10 @@ Cấu hình `.devcontainer` khởi động Streamlit với bảo vệ CORS và X
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>Tác giả và người duy trì</sub>
     </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>Trợ lý AI cho phiên bản 2.0</sub>
+    </td>
   </tr>
 </table>
 

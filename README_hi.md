@@ -322,6 +322,10 @@ python benchmarks/bench_gates.py
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>निर्माता और अनुरक्षक</sub>
     </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>संस्करण 2.0 के लिए AI सहायक</sub>
+    </td>
   </tr>
 </table>
 

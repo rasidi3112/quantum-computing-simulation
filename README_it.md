@@ -322,6 +322,10 @@ La configurazione `.devcontainer` avvia Streamlit con le protezioni CORS e XSRF 
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>Creatore e manutentore</sub>
     </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>Assistente IA per la versione 2.0</sub>
+    </td>
   </tr>
 </table>
 

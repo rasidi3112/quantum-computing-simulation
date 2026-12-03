@@ -322,6 +322,10 @@ La configuración de `.devcontainer` inicia Streamlit con la protección CORS y 
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>Creador y mantenedor</sub>
     </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>Asistente de IA para la versión 2.0</sub>
+    </td>
   </tr>
 </table>
 

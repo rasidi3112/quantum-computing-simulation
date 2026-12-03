@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import streamlit as st
 
@@ -15,6 +17,10 @@ MAX_STATE_ROWS = 16
 MAX_SEED = 2**31 - 1
 DEFAULT_SEED = 42
 
+ASSETS = Path(__file__).resolve().parent / "assets"
+LOGO = ASSETS / "logo.svg"
+LOGO_ICON = ASSETS / "logo-icon.png"
+
 NOISE_FORMULAS = {
     noise.BIT_FLIP: "ρ → (1 − p)·ρ + p·XρX",
     noise.PHASE_FLIP: "ρ → (1 − p)·ρ + p·ZρZ",
@@ -27,6 +33,7 @@ if "language" not in st.session_state:
 
 st.set_page_config(
     page_title=get_text(st.session_state.language, "page_title"),
+    page_icon=str(LOGO_ICON),
     layout="wide",
 )
 
@@ -661,9 +668,12 @@ def render_deutsch_jozsa():
 # --------------------------------------------------------------------- page
 def main():
     init_state()
+    st.logo(str(LOGO), size="large")
     selected_gate = render_sidebar()
 
-    st.title(t("main_title"))
+    col_logo, col_title = st.columns([1, 11], vertical_alignment="center")
+    col_logo.image(str(LOGO), width=72)
+    col_title.title(t("main_title"))
     show_flash("main")
     st.markdown("---")
     with st.expander(t("intro_header"), expanded=False):

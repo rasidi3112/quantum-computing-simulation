@@ -322,10 +322,6 @@ Bağımlılıklar `requirements.txt` dosyasından kurulur; gizli anahtar ya da o
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>Yaratıcı ve sürdürücü</sub>
     </td>
-    <td align="center" width="200">
-      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>Sürüm 2.0 için yapay zekâ asistanı</sub>
-    </td>
   </tr>
 </table>
 

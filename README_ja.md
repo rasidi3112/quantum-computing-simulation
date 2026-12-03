@@ -322,10 +322,6 @@ python benchmarks/bench_gates.py
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>作者・メンテナー</sub>
     </td>
-    <td align="center" width="200">
-      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>バージョン 2.0 の AI アシスタント</sub>
-    </td>
   </tr>
 </table>
 

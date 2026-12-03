@@ -322,10 +322,6 @@ python benchmarks/bench_gates.py
       <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
       <sub>제작자 및 관리자</sub>
     </td>
-    <td align="center" width="200">
-      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>버전 2.0의 AI 어시스턴트</sub>
-    </td>
   </tr>
 </table>
 

@@ -1,8 +1,21 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Mini Quantum Lab logo" width="150">
+  </picture>
+</p>
+
 <h1 align="center">Mini Quantum Lab 2.0</h1>
 
 <p align="center">
   <b>학습을 위한, 테스트를 거친 대화형 양자 컴퓨팅 시뮬레이터</b><br>
   Python · NumPy · Streamlit · Plotly · 15개 인터페이스 언어
+</p>
+
+<p align="center">
+  <a href="https://quantum-computing-simulation.streamlit.app/"><img src="https://img.shields.io/badge/demo-streamlit.app-FF4B4B?logo=streamlit&logoColor=white" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -300,6 +313,21 @@ python benchmarks/bench_gates.py
 - 진폭 감쇠 채널과 판독 오류 채널
 - 회로를 OpenQASM으로 내보내기
 - 원어민의 번역 검토, 오른쪽에서 왼쪽으로의 배치
+
+## 기여자
+
+<table>
+  <tr>
+    <td align="center" width="200">
+      <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
+      <sub>제작자 및 관리자</sub>
+    </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>버전 2.0의 AI 어시스턴트</sub>
+    </td>
+  </tr>
+</table>
 
 ## 라이선스와 저작자 표시
 

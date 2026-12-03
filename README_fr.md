@@ -1,8 +1,21 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Mini Quantum Lab logo" width="150">
+  </picture>
+</p>
+
 <h1 align="center">Mini Quantum Lab 2.0</h1>
 
 <p align="center">
   <b>Un simulateur d'informatique quantique interactif et testé pour apprendre</b><br>
   Python · NumPy · Streamlit · Plotly · 15 langues d'interface
+</p>
+
+<p align="center">
+  <a href="https://quantum-computing-simulation.streamlit.app/"><img src="https://img.shields.io/badge/demo-streamlit.app-FF4B4B?logo=streamlit&logoColor=white" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -300,6 +313,21 @@ La configuration `.devcontainer` lance Streamlit avec les protections CORS et XS
 - Canaux d'amortissement d'amplitude et d'erreur de lecture
 - Export des circuits vers OpenQASM
 - Relecture des traductions par des locuteurs natifs ; mise en page de droite à gauche
+
+## Contributeurs
+
+<table>
+  <tr>
+    <td align="center" width="200">
+      <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
+      <sub>Créateur et mainteneur</sub>
+    </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>Assistant IA pour la version 2.0</sub>
+    </td>
+  </tr>
+</table>
 
 ## Licence et attribution
 

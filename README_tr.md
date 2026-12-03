@@ -1,8 +1,21 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Mini Quantum Lab logo" width="150">
+  </picture>
+</p>
+
 <h1 align="center">Mini Quantum Lab 2.0</h1>
 
 <p align="center">
   <b>Öğrenmek için etkileşimli ve test edilmiş bir kuantum hesaplama simülatörü</b><br>
   Python · NumPy · Streamlit · Plotly · 15 arayüz dili
+</p>
+
+<p align="center">
+  <a href="https://quantum-computing-simulation.streamlit.app/"><img src="https://img.shields.io/badge/demo-streamlit.app-FF4B4B?logo=streamlit&logoColor=white" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -300,6 +313,21 @@ Bağımlılıklar `requirements.txt` dosyasından kurulur; gizli anahtar ya da o
 - Genlik sönümü ve okuma hatası kanalları
 - Devrelerin OpenQASM'e aktarılması
 - Çevirilerin ana dili konuşurlarınca gözden geçirilmesi; sağdan sola düzen
+
+## Katkıda bulunanlar
+
+<table>
+  <tr>
+    <td align="center" width="200">
+      <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
+      <sub>Yaratıcı ve sürdürücü</sub>
+    </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>Sürüm 2.0 için yapay zekâ asistanı</sub>
+    </td>
+  </tr>
+</table>
 
 ## Lisans ve atıf
 

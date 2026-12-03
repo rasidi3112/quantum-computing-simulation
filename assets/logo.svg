@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" role="img" aria-labelledby="t">
+  <title id="t">Mini Quantum Lab</title>
+  <defs>
+    <radialGradient id="sphere" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#eef5fd"/>
+      <stop offset="1" stop-color="#b7d3f6"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="84" fill="url(#sphere)" stroke="#1c5cab" stroke-width="3"/>
+  <ellipse cx="110" cy="110" rx="30" ry="84" fill="none" stroke="#256abf" stroke-width="1.5" opacity="0.55"/>
+  <path d="M26 110 A84 26 0 0 1 194 110" fill="none" stroke="#1c5cab" stroke-width="2" stroke-dasharray="5 5" opacity="0.55"/>
+  <path d="M26 110 A84 26 0 0 0 194 110" fill="none" stroke="#1c5cab" stroke-width="2.2"/>
+  <line x1="110" y1="14" x2="110" y2="206" stroke="#0d366b" stroke-width="1.6" opacity="0.75"/>
+  <circle cx="110" cy="14" r="3.5" fill="#0d366b"/>
+  <circle cx="110" cy="206" r="3.5" fill="#0d366b"/>
+  <line x1="110" y1="110" x2="154.3" y2="58.6" stroke="#eb6834" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="166.0,45.0 160.7,64.2 147.8,53.1" fill="#eb6834"/>
+  <circle cx="110" cy="110" r="6" fill="#0d366b"/>
+</svg>

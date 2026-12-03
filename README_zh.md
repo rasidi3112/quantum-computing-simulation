@@ -1,8 +1,21 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Mini Quantum Lab logo" width="150">
+  </picture>
+</p>
+
 <h1 align="center">Mini Quantum Lab 2.0</h1>
 
 <p align="center">
   <b>一个经过测试的交互式量子计算学习模拟器</b><br>
   Python · NumPy · Streamlit · Plotly · 15 种界面语言
+</p>
+
+<p align="center">
+  <a href="https://quantum-computing-simulation.streamlit.app/"><img src="https://img.shields.io/badge/demo-streamlit.app-FF4B4B?logo=streamlit&logoColor=white" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -300,6 +313,21 @@ python benchmarks/bench_gates.py
 - 振幅阻尼和读出错误信道
 - 把电路导出为 OpenQASM
 - 由母语者审校翻译；从右到左的布局
+
+## 贡献者
+
+<table>
+  <tr>
+    <td align="center" width="200">
+      <a href="https://github.com/rasidi3112"><img src="https://github.com/rasidi3112.png" width="80" alt="Rasidi"><br><b>Rasidi</b></a><br>
+      <sub>创建者和维护者</sub>
+    </td>
+    <td align="center" width="200">
+      <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
+      <sub>2.0 版的 AI 助手</sub>
+    </td>
+  </tr>
+</table>
 
 ## 许可与署名
 

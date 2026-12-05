@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>सीखने के लिए एक इंटरैक्टिव और परखा हुआ क्वांटम कंप्यूटिंग सिम्युलेटर</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab क्वांटम कंप्यूटिंग की बुनियादी बातें समझने के लिए एक शैक्षिक वेब एप्लिकेशन है: एक-एक गेट जोड़कर छोटे सर्किट बनाइए, स्टेट वेक्टर देखिए, हर क्यूबिट को ब्लॉख स्फीयर पर देखिए, मापन कीजिए, नॉइज़ जोड़िए और कुछ पाठ्यपुस्तक वाले प्रोटोकॉल और एल्गोरिदम चलाइए।
 
-संस्करण 2.0 मूल प्रोजेक्ट का रूप और काम करने का तरीका बनाए रखता है और उसके नीचे का हिस्सा बदल देता है: यूनिट टेस्ट वाला अलग सिमुलेशन पैकेज, क्यूबिट क्रम की एक ही प्रलेखित परिपाटी, भौतिक रूप से सुसंगत मापन और नई विज़ुअलाइज़ेशन। जिस ऑडिट के कारण ये बदलाव हुए वह [`docs/AUDIT.md`](docs/AUDIT.md) में है।
+वर्तमान संस्करण मूल प्रोजेक्ट का रूप और काम करने का तरीका बनाए रखता है और उसके नीचे का हिस्सा बदल देता है: यूनिट टेस्ट वाला अलग सिमुलेशन पैकेज, क्यूबिट क्रम की एक ही प्रलेखित परिपाटी, भौतिक रूप से सुसंगत मापन और नई विज़ुअलाइज़ेशन। जिस ऑडिट के कारण ये बदलाव हुए वह [`docs/AUDIT.md`](docs/AUDIT.md) में है।
 
 > यह प्रोजेक्ट IBM Quantum Composer और Qiskit जैसे टूल की दृश्य शैली से प्रेरित है। यह एक स्वतंत्र शैक्षिक प्रोजेक्ट है और **IBM या किसी अन्य क्वांटम कंप्यूटिंग संस्था से संबद्ध या उनके द्वारा समर्थित नहीं है**। यह क्लासिकल कंप्यूटर पर आदर्श और नॉइज़ वाले क्यूबिट का सिमुलेशन करता है; क्वांटम हार्डवेयर से नहीं जुड़ता।
 
@@ -201,7 +201,7 @@ Python API में इसके अतिरिक्त `rx`, `ry`, `rz`, `ph
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ python benchmarks/bench_gates.py
 | कोड में कठोर सीमा | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | इंटरफ़ेस में सीमा | 6 qubits | 6 qubits |
 
-संस्करण 1.0 हर गेट के लिए 2ⁿ × 2ⁿ की सघन मैट्रिक्स बनाता था; 2.0 गेट को स्टेट टेंसर के साथ संकुचित करता है। `benchmarks/bench_gates.py` से मापा गया (एक हैडामार्ड, कई बार चलाने में सर्वश्रेष्ठ, एक ही मशीन; इसे संकेतात्मक मानें):
+मूल संस्करण हर गेट के लिए 2ⁿ × 2ⁿ की सघन मैट्रिक्स बनाता था; वर्तमान संस्करण गेट को स्टेट टेंसर के साथ संकुचित करता है। `benchmarks/bench_gates.py` से मापा गया (एक हैडामार्ड, कई बार चलाने में सर्वश्रेष्ठ, एक ही मशीन; इसे संकेतात्मक मानें):
 
-| Qubits | सघन मैट्रिक्स (1.0) | संकुचन (2.0) | अनुपात |
+| Qubits | सघन मैट्रिक्स | संकुचन | अनुपात |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ python benchmarks/bench_gates.py
 - सर्किट में केवल जोड़ा जा सकता है (अनडू, संपादन, ड्रैग-एंड-ड्रॉप नहीं)।
 - सर्किट आरेख मोनोस्पेस टेक्स्ट है; बहुत लंबे सर्किट क्षैतिज रूप से स्क्रॉल होते हैं।
 - अरबी का अनुवाद है, पर पेज का लेआउट दाएँ-से-बाएँ नहीं पलटता।
-- 2.0 में जोड़ी गई 80 स्ट्रिंग का अनुवाद मूल भाषियों की समीक्षा के बिना हुआ है; सुधारों का स्वागत है।
+- बाद में जोड़ी गई 80 स्ट्रिंग का अनुवाद मूल भाषियों की समीक्षा के बिना हुआ है; सुधारों का स्वागत है।
 - वास्तविक क्वांटम हार्डवेयर या क्लाउड बैक एंड से कोई कनेक्शन नहीं।
 
-## 1.0 से हुए बदलाव जो आपको प्रभावित कर सकते हैं
+## मूल संस्करण से हुए बदलाव जो आपको प्रभावित कर सकते हैं
 
-- **CNOT के परिणाम अलग हैं क्योंकि पुराने गलत थे।** 1.0 में क्यूबिट के दो क्रम मिल गए थे, इसलिए एकल-क्यूबिट गेट और CNOT को मिलाने वाले सर्किट गलत स्टेट देते थे (देखें `docs/AUDIT.md`, निष्कर्ष Q1)।
-- `QuantumSimulator`, `main.py` से `quantum_lab` में चला गया है। इसकी 1.0 वाली विधियाँ (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) बनी हुई हैं। अमान्य इनपुट अब चुपचाप स्वीकार होने के बजाय `ValueError`/`TypeError` देता है, `state` केवल-पठनीय है और गैर-यूनिटरी मैट्रिक्स अस्वीकार होती हैं।
+- **CNOT के परिणाम अलग हैं क्योंकि पुराने गलत थे।** मूल संस्करण में क्यूबिट के दो क्रम मिल गए थे, इसलिए एकल-क्यूबिट गेट और CNOT को मिलाने वाले सर्किट गलत स्टेट देते थे (देखें `docs/AUDIT.md`, निष्कर्ष Q1)।
+- `QuantumSimulator`, `main.py` से `quantum_lab` में चला गया है। इसकी मूल विधियाँ (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) बनी हुई हैं। अमान्य इनपुट अब चुपचाप स्वीकार होने के बजाय `ValueError`/`TypeError` देता है, `state` केवल-पठनीय है और गैर-यूनिटरी मैट्रिक्स अस्वीकार होती हैं।
 - मापन हिस्टोग्राम हर इंटरैक्शन पर दोबारा बनने के बजाय *Run Measurement* दबाने के बाद दिखता है।
 - चार्ट Matplotlib के बजाय Plotly से बनते हैं। *Save …* बटन अब इंटरैक्टिव HTML डाउनलोड करते हैं; PNG एक्सपोर्ट हर चार्ट के टूलबार में है।
 - `matplotlib` और अप्रयुक्त `qiskit` को `requirements.txt` से हटाया गया; `plotly` जोड़ा गया।
@@ -324,7 +324,7 @@ python benchmarks/bench_gates.py
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>संस्करण 2.0 के लिए AI सहायक</sub>
+      <sub>AI सहायक</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ python benchmarks/bench_gates.py
 
 [MIT लाइसेंस](LICENSE) के अंतर्गत जारी, Copyright (c) 2025 rasidi3112। लाइसेंस फ़ाइल अपरिवर्तित है।
 
-Mini Quantum Lab को [Rasidi](https://github.com/rasidi3112) ने बनाया, जिन्होंने मूल एप्लिकेशन, इंटरफ़ेस और अनुवाद लिखे। संस्करण 2.0 (सिमुलेशन कोर, टेस्ट, विज़ुअलाइज़ेशन और जोड़ी गई विशेषताएँ) उसी कार्य पर आधारित है।
+Mini Quantum Lab को [Rasidi](https://github.com/rasidi3112) ने बनाया, जिन्होंने मूल एप्लिकेशन, इंटरफ़ेस और अनुवाद लिखे। वर्तमान संस्करण (सिमुलेशन कोर, टेस्ट, विज़ुअलाइज़ेशन और जोड़ी गई विशेषताएँ) उसी कार्य पर आधारित है।

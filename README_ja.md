@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>学習のための、テスト済みのインタラクティブな量子コンピューティングシミュレーター</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab は、量子コンピューティングの基礎を学ぶための教育用ウェブアプリです。ゲートを一つずつ置いて小さな回路を組み、状態ベクトルを観察し、各量子ビットをブロッホ球で確認し、測定し、ノイズを加え、教科書的なプロトコルやアルゴリズムをいくつか実行できます。
 
-バージョン 2.0 は元のプロジェクトの見た目と操作の流れを保ちつつ、内部を置き換えました。単体テスト付きの独立したシミュレーションパッケージ、文書化された一貫した量子ビット順序の規約、物理的に整合した測定、新しい可視化です。変更のきっかけとなった監査は [`docs/AUDIT.md`](docs/AUDIT.md) にあります。
+現在のバージョンは元のプロジェクトの見た目と操作の流れを保ちつつ、内部を置き換えました。単体テスト付きの独立したシミュレーションパッケージ、文書化された一貫した量子ビット順序の規約、物理的に整合した測定、新しい可視化です。変更のきっかけとなった監査は [`docs/AUDIT.md`](docs/AUDIT.md) にあります。
 
 > 本プロジェクトは IBM Quantum Composer や Qiskit などのツールの視覚的なスタイルに着想を得ています。独立した教育プロジェクトであり、**IBM その他の量子コンピューティング関連組織とは提携しておらず、その承認も受けていません**。古典コンピューター上で理想的な量子ビットとノイズのある量子ビットをシミュレートするもので、量子ハードウェアには接続しません。
 
@@ -201,7 +201,7 @@ Python API ではさらに `rx`、`ry`、`rz`、`phase`、任意の量子ビッ�
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ python benchmarks/bench_gates.py
 | コード上の上限 | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | インターフェース上の上限 | 6 qubits | 6 qubits |
 
-バージョン 1.0 はゲートごとに 2ⁿ × 2ⁿ の密行列を作っていましたが、2.0 はゲートを状態テンソルと縮約します。`benchmarks/bench_gates.py` による計測です（アダマール 1 つ、複数回実行の最良値、1 台のマシン。目安としてご覧ください）：
+最初のバージョンはゲートごとに 2ⁿ × 2ⁿ の密行列を作っていましたが、現在のバージョンはゲートを状態テンソルと縮約します。`benchmarks/bench_gates.py` による計測です（アダマール 1 つ、複数回実行の最良値、1 台のマシン。目安としてご覧ください）：
 
-| Qubits | 密行列 (1.0) | 縮約 (2.0) | 比 |
+| Qubits | 密行列 | 縮約 | 比 |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ python benchmarks/bench_gates.py
 - 回路は追加のみです（元に戻す、編集、ドラッグ＆ドロップはありません）。
 - 回路図は等幅テキストで、非常に長い回路は横にスクロールします。
 - アラビア語は翻訳済みですが、ページのレイアウトは右から左へ反転しません。
-- 2.0 で追加した 80 個の文字列はネイティブ話者の確認なしで翻訳しています。修正を歓迎します。
+- 後から追加した 80 個の文字列はネイティブ話者の確認なしで翻訳しています。修正を歓迎します。
 - 実際の量子ハードウェアやクラウドのバックエンドには接続しません。
 
-## 1.0 からの変更点（影響がありうるもの）
+## 最初のバージョンからの変更点（影響がありうるもの）
 
-- **CNOT の結果が変わりました。以前の結果が誤っていたためです。** 1.0 は 2 種類の量子ビット順序を混在させており、1 量子ビットゲートと CNOT を組み合わせた回路が誤った状態を返していました（`docs/AUDIT.md` の指摘 Q1 を参照）。
-- `QuantumSimulator` は `main.py` から `quantum_lab` に移りました。1.0 のメソッド（`apply_gate`、`get_probabilities`、`get_amplitudes`、`measure`、`reset`、`_expand_gate`、`_create_cnot_matrix`）は残しています。不正な入力は黙って受け入れられる代わりに `ValueError`/`TypeError` を送出し、`state` は読み取り専用になり、非ユニタリ行列は拒否されます。
+- **CNOT の結果が変わりました。以前の結果が誤っていたためです。** 最初のバージョンは 2 種類の量子ビット順序を混在させており、1 量子ビットゲートと CNOT を組み合わせた回路が誤った状態を返していました（`docs/AUDIT.md` の指摘 Q1 を参照）。
+- `QuantumSimulator` は `main.py` から `quantum_lab` に移りました。最初のバージョンのメソッド（`apply_gate`、`get_probabilities`、`get_amplitudes`、`measure`、`reset`、`_expand_gate`、`_create_cnot_matrix`）は残しています。不正な入力は黙って受け入れられる代わりに `ValueError`/`TypeError` を送出し、`state` は読み取り専用になり、非ユニタリ行列は拒否されます。
 - 測定のヒストグラムは操作のたびに再生成されるのではなく、*Run Measurement* を押した後に表示されます。
 - グラフは Matplotlib ではなく Plotly です。*Save …* ボタンはインタラクティブな HTML をダウンロードするようになり、PNG の書き出しは各グラフのツールバーにあります。
 - `matplotlib` と未使用の `qiskit` を `requirements.txt` から削除し、`plotly` を追加しました。
@@ -324,7 +324,7 @@ python benchmarks/bench_gates.py
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>バージョン 2.0 の AI アシスタント</sub>
+      <sub>AI アシスタント</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ python benchmarks/bench_gates.py
 
 [MIT ライセンス](LICENSE) で公開しています。Copyright (c) 2025 rasidi3112。ライセンスファイルは変更していません。
 
-Mini Quantum Lab は [Rasidi](https://github.com/rasidi3112) が作成し、元のアプリケーション、インターフェース、翻訳を書きました。バージョン 2.0（シミュレーションコア、テスト、可視化、追加機能）はその成果の上に構築されています。
+Mini Quantum Lab は [Rasidi](https://github.com/rasidi3112) が作成し、元のアプリケーション、インターフェース、翻訳を書きました。現在のバージョン（シミュレーションコア、テスト、可視化、追加機能）はその成果の上に構築されています。

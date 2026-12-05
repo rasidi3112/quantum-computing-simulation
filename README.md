@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>An interactive, tested quantum-computing simulator for learning</b><br>
@@ -47,7 +47,7 @@ quantum computing: build small circuits gate by gate, watch the state vector,
 look at each qubit on a Bloch sphere, measure, add noise, and run a few textbook
 protocols and algorithms.
 
-Version 2.0 keeps the look and workflow of the original project and replaces
+The current version keeps the look and workflow of the original project and replaces
 what is underneath: a separate, unit-tested simulation package with one
 documented qubit-ordering convention, physically consistent measurement, and
 new visualisations. The audit that motivated the changes is in
@@ -254,7 +254,7 @@ used by the teleportation and Grover circuits but are not yet in the sidebar.
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -268,7 +268,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -318,11 +318,11 @@ NumPy 2.5.4 / Streamlit 1.67.0 / Plotly 7.1.0.
 | Hard limit in the code | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | Limit in the interface | 6 qubits | 6 qubits |
 
-Version 1.0 built a dense 2ⁿ × 2ⁿ matrix for every gate; 2.0 contracts the
-gate with the state tensor. Measured with `benchmarks/bench_gates.py` (one
+The original version built a dense 2ⁿ × 2ⁿ matrix for every gate; the current
+version contracts the gate with the state tensor. Measured with `benchmarks/bench_gates.py` (one
 Hadamard, best of several runs, single machine; treat as indicative):
 
-| Qubits | Dense matrix (1.0) | Contraction (2.0) | Ratio |
+| Qubits | Dense matrix | Contraction | Ratio |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -348,16 +348,16 @@ small registers, not a general-purpose simulator.
 - The circuit diagram is monospaced text; very long circuits scroll
   horizontally.
 - Arabic is translated but the page layout is not mirrored right-to-left.
-- The 80 strings added in 2.0 were translated without review by native
+- The 80 newer interface strings were translated without review by native
   speakers; corrections are welcome.
 - No connection to real quantum hardware or cloud back ends.
 
-## Changes from 1.0 that may affect you
+## Changes from the original version that may affect you
 
-- **CNOT results differ because the old ones were wrong.** 1.0 mixed two qubit
-  orderings, so circuits combining single-qubit gates with CNOT gave incorrect
+- **CNOT results differ because the old ones were wrong.** The original version
+  mixed two qubit orderings, so circuits combining single-qubit gates with CNOT gave incorrect
   states (see `docs/AUDIT.md`, finding Q1).
-- `QuantumSimulator` moved from `main.py` to `quantum_lab`. Its 1.0 methods
+- `QuantumSimulator` moved from `main.py` to `quantum_lab`. Its original methods
   (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`,
   `_expand_gate`, `_create_cnot_matrix`) are kept. Invalid input now raises
   `ValueError`/`TypeError` instead of being silently accepted, `state` is
@@ -405,7 +405,7 @@ reuse those flags for a public deployment.
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>AI assistant for version 2.0</sub>
+      <sub>AI assistant</sub>
     </td>
   </tr>
 </table>
@@ -416,6 +416,6 @@ Released under the [MIT License](LICENSE), Copyright (c) 2025 rasidi3112. The li
 file is unchanged.
 
 Mini Quantum Lab was created by [Rasidi](https://github.com/rasidi3112), who
-wrote the original application, interface and translations. Version 2.0
-(simulation core, tests, visualisations and the added features) builds on that
+wrote the original application, interface and translations. The current
+version (simulation core, tests, visualisations and the added features) builds on that
 work.

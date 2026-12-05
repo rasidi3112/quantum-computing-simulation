@@ -22,7 +22,7 @@ def best_of(func, repeats: int) -> float:
 
 def main() -> None:
     rng = np.random.default_rng(0)
-    print(f"{'qubits':>6} {'dense (v1.0)':>14} {'contraction (v2.0)':>19} {'speed-up':>9} "
+    print(f"{'qubits':>6} {'dense (original)':>17} {'contraction (current)':>22} {'speed-up':>9} "
           f"{'dense matrix':>13} {'state':>10}")
     for n in (3, 6, 8, 10, 12):
         state = rng.normal(size=2**n) + 1j * rng.normal(size=2**n)
@@ -44,7 +44,7 @@ def main() -> None:
 
         repeats = 200 if n <= 8 else 20 if n <= 10 else 3
         t_dense, t_fast = best_of(dense, repeats), best_of(contraction, max(repeats, 50))
-        print(f"{n:>6} {t_dense * 1e6:>11.1f} µs {t_fast * 1e6:>16.1f} µs "
+        print(f"{n:>6} {t_dense * 1e6:>14.1f} µs {t_fast * 1e6:>19.1f} µs "
               f"{t_dense / t_fast:>8.0f}x {16 * 4**n / 2**20:>9.2f} MiB "
               f"{16 * 2**n / 2**10:>6.1f} KiB")
 

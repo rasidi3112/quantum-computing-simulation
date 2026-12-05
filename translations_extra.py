@@ -1,5 +1,5 @@
 # translations_extra.py
-# Interface strings added in Mini Quantum Lab 2.0 (tabs, Bloch sphere,
+# Additional interface strings (tabs, Bloch sphere,
 # measurement, entanglement, noise, algorithms) for all 15 languages.
 #
 # ``translations.py`` merges these tables into ``TRANSLATIONS`` at import time,

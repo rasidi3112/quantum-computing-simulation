@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>محاكي حوسبة كمية تفاعلي ومُختبَر للتعلّم</b><br>
@@ -44,7 +44,7 @@
 
 ‏Mini Quantum Lab تطبيق ويب تعليمي لاستكشاف أساسيات الحوسبة الكمية: بناء دوائر صغيرة بوابةً بوابة، ومراقبة متجه الحالة، ورؤية كل بت كمي على كرة بلوخ، وإجراء القياس، وإضافة الضوضاء، وتشغيل بعض البروتوكولات والخوارزميات المعروفة في الكتب الدراسية.
 
-يحافظ الإصدار 2.0 على مظهر المشروع الأصلي وطريقة العمل به، ويستبدل ما تحته: حزمة محاكاة مستقلة لها اختبارات وحدات، واصطلاح واحد موثَّق لترتيب البتات الكمية، وقياس متسق فيزيائيًا، وتمثيلات مرئية جديدة. التدقيق الذي دفع إلى هذه التغييرات موجود في [`docs/AUDIT.md`](docs/AUDIT.md).
+يحافظ الإصدار الحالي على مظهر المشروع الأصلي وطريقة العمل به، ويستبدل ما تحته: حزمة محاكاة مستقلة لها اختبارات وحدات، واصطلاح واحد موثَّق لترتيب البتات الكمية، وقياس متسق فيزيائيًا، وتمثيلات مرئية جديدة. التدقيق الذي دفع إلى هذه التغييرات موجود في [`docs/AUDIT.md`](docs/AUDIT.md).
 
 > هذا المشروع مستوحى من الأسلوب البصري لأدوات مثل IBM Quantum Composer و Qiskit. وهو مشروع تعليمي مستقل **غير تابع لشركة IBM ولا معتمد منها** ولا من أي جهة أخرى في مجال الحوسبة الكمية. يحاكي بتات كمية مثالية وأخرى مع ضوضاء على حاسوب كلاسيكي، ولا يتصل بعتاد كمي.
 
@@ -201,7 +201,7 @@ print(circuit.run(rng=1).outcomes)        # {0: 0, 1: 0}; the two bits always ag
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ python benchmarks/bench_gates.py
 | الحد الأقصى في الشيفرة | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | الحد في الواجهة | 6 qubits | 6 qubits |
 
-كان الإصدار 1.0 يبني مصفوفة كثيفة 2ⁿ × 2ⁿ لكل بوابة؛ أما 2.0 فيختزل البوابة مع ممتد الحالة مباشرة. القياس بواسطة `benchmarks/bench_gates.py` (بوابة هادامارد واحدة، أفضل نتيجة من عدة تشغيلات، جهاز واحد؛ تُعدّ الأرقام استرشادية):
+كان الإصدار الأصلي يبني مصفوفة كثيفة 2ⁿ × 2ⁿ لكل بوابة؛ أما الإصدار الحالي فيختزل البوابة مع ممتد الحالة مباشرة. القياس بواسطة `benchmarks/bench_gates.py` (بوابة هادامارد واحدة، أفضل نتيجة من عدة تشغيلات، جهاز واحد؛ تُعدّ الأرقام استرشادية):
 
-| Qubits | مصفوفة كثيفة (1.0) | الاختزال (2.0) | النسبة |
+| Qubits | مصفوفة كثيفة | الاختزال | النسبة |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ python benchmarks/bench_gates.py
 - الدائرة تقبل الإضافة فقط (لا تراجع ولا تحرير ولا سحب وإفلات).
 - مخطط الدائرة نص ثابت العرض؛ والدوائر الطويلة جدًا تُمرَّر أفقيًا.
 - العربية مترجمة لكن تخطيط الصفحة لا يُعكس من اليمين إلى اليسار.
-- السلاسل الثمانون المضافة في 2.0 تُرجمت دون مراجعة من ناطقين أصليين؛ التصويبات مرحَّب بها.
+- السلاسل الثمانون الأحدث في الواجهة تُرجمت دون مراجعة من ناطقين أصليين؛ التصويبات مرحَّب بها.
 - لا يوجد اتصال بعتاد كمي حقيقي ولا بخدمات سحابية.
 
-## تغييرات عن 1.0 قد تؤثر فيك
+## تغييرات عن الإصدار الأصلي قد تؤثر فيك
 
-- **نتائج CNOT تختلف لأن القديمة كانت خاطئة.** كان 1.0 يخلط بين ترتيبين للبتات الكمية، فكانت الدوائر التي تجمع بوابات البت الواحد مع CNOT تعطي حالات غير صحيحة (انظر `docs/AUDIT.md`، الملاحظة Q1).
-- انتقل `QuantumSimulator` من `main.py` إلى `quantum_lab`. دوالّه في 1.0 (`apply_gate` و `get_probabilities` و `get_amplitudes` و `measure` و `reset` و `_expand_gate` و `_create_cnot_matrix`) باقية. المدخلات غير الصالحة تُطلق الآن `ValueError` أو `TypeError` بدل قبولها بصمت، و `state` للقراءة فقط، والمصفوفات غير الواحدية تُرفض.
+- **نتائج CNOT تختلف لأن القديمة كانت خاطئة.** كان الإصدار الأصلي يخلط بين ترتيبين للبتات الكمية، فكانت الدوائر التي تجمع بوابات البت الواحد مع CNOT تعطي حالات غير صحيحة (انظر `docs/AUDIT.md`، الملاحظة Q1).
+- انتقل `QuantumSimulator` من `main.py` إلى `quantum_lab`. دوالّه الأصلية (`apply_gate` و `get_probabilities` و `get_amplitudes` و `measure` و `reset` و `_expand_gate` و `_create_cnot_matrix`) باقية. المدخلات غير الصالحة تُطلق الآن `ValueError` أو `TypeError` بدل قبولها بصمت، و `state` للقراءة فقط، والمصفوفات غير الواحدية تُرفض.
 - يظهر المدرج التكراري للقياس بعد الضغط على *Run Measurement* بدل إعادة توليده عند كل تفاعل.
 - الرسوم تعتمد Plotly بدل Matplotlib. أزرار *Save …* تنزّل الآن HTML تفاعليًا؛ وتصدير PNG موجود في شريط أدوات كل رسم.
 - أُزيلت `matplotlib` و `qiskit` غير المستخدمة من `requirements.txt`، وأُضيفت `plotly`.
@@ -324,7 +324,7 @@ python benchmarks/bench_gates.py
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>مساعد ذكاء اصطناعي للإصدار 2.0</sub>
+      <sub>مساعد ذكاء اصطناعي</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ python benchmarks/bench_gates.py
 
 منشور بموجب [ترخيص MIT](LICENSE)، Copyright (c) 2025 rasidi3112. ملف الترخيص لم يتغير.
 
-أنشأ Mini Quantum Lab [Rasidi](https://github.com/rasidi3112)، وهو من كتب التطبيق الأصلي والواجهة والترجمات. الإصدار 2.0 (نواة المحاكاة والاختبارات والتمثيلات المرئية والميزات المضافة) مبني على ذلك العمل.
+أنشأ Mini Quantum Lab [Rasidi](https://github.com/rasidi3112)، وهو من كتب التطبيق الأصلي والواجهة والترجمات. الإصدار الحالي (نواة المحاكاة والاختبارات والتمثيلات المرئية والميزات المضافة) مبني على ذلك العمل.

@@ -1,4 +1,4 @@
-# Mini Quantum Lab: Codebase Audit (v1.0 baseline)
+# Mini Quantum Lab: Codebase Audit (original version)
 
 **Scope:** every tracked file at commit `d30f36a`: `main.py` (469 lines),
 `translations.py` (1189 lines), `requirements.txt`, `README.md`,
@@ -10,7 +10,7 @@ dev-container.
 `QuantumSimulator` class in isolation and the original app headlessly
 (`streamlit.testing.v1.AppTest`). Every finding below marked **Reproduced** was
 observed by running the original code; findings marked **By inspection** follow
-directly from the cited lines. Line numbers refer to the v1.0 files.
+directly from the cited lines. Line numbers refer to the original files.
 
 Severity: **Critical** = wrong physics shown to the user · **High** = wrong or
 misleading behaviour · **Medium** = robustness / maintainability · **Low** = cosmetic.
@@ -248,7 +248,7 @@ vector before sampling.
 
 ---
 
-## 11. Resolution status in version 2.0
+## 11. Resolution status
 
 Added after the work was completed. "Test" names the test module that guards
 the fix; all 500 tests pass (see the README for the verified environments).

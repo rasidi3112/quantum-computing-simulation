@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>一个经过测试的交互式量子计算学习模拟器</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab 是一个用于探索量子计算基础的教学网页应用：逐个添加量子门来搭建小型电路，观察状态向量，在布洛赫球上查看每个量子比特，进行测量，加入噪声，并运行几个教科书式的协议和算法。
 
-2.0 版保留了原项目的外观和使用流程，替换了底层实现：一个独立且带单元测试的模拟包、一套有文档说明的统一量子比特顺序约定、物理上自洽的测量以及新的可视化。促成这些改动的审计见 [`docs/AUDIT.md`](docs/AUDIT.md)。
+当前版本保留了原项目的外观和使用流程，替换了底层实现：一个独立且带单元测试的模拟包、一套有文档说明的统一量子比特顺序约定、物理上自洽的测量以及新的可视化。促成这些改动的审计见 [`docs/AUDIT.md`](docs/AUDIT.md)。
 
 > 本项目的视觉风格受 IBM Quantum Composer 和 Qiskit 等工具启发。它是一个独立的教学项目，**与 IBM 及其他任何量子计算机构均无隶属关系，也未获其认可**。它在经典计算机上模拟理想和含噪的量子比特，不连接量子硬件。
 
@@ -201,7 +201,7 @@ Python API 还提供 `rx`、`ry`、`rz`、`phase`、作用于任意量子比特�
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ python benchmarks/bench_gates.py
 | 代码中的硬性上限 | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | 界面中的上限 | 6 qubits | 6 qubits |
 
-1.0 版为每个门构造一个 2ⁿ × 2ⁿ 的稠密矩阵；2.0 版把门与状态张量直接缩并。使用 `benchmarks/bench_gates.py` 测得（一个 Hadamard 门，多次运行取最优，单台机器；仅供参考）：
+最初版本为每个门构造一个 2ⁿ × 2ⁿ 的稠密矩阵；当前版本把门与状态张量直接缩并。使用 `benchmarks/bench_gates.py` 测得（一个 Hadamard 门，多次运行取最优，单台机器；仅供参考）：
 
-| Qubits | 稠密矩阵 (1.0) | 缩并 (2.0) | 比值 |
+| Qubits | 稠密矩阵 | 缩并 | 比值 |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ python benchmarks/bench_gates.py
 - 电路只能追加（没有撤销、编辑和拖放）。
 - 电路图是等宽文本；很长的电路会水平滚动。
 - 阿拉伯语已翻译，但页面布局没有做从右到左的镜像。
-- 2.0 中新增的 80 条文本未经母语者审校；欢迎指正。
+- 界面中较新的 80 条文本未经母语者审校；欢迎指正。
 - 不连接真实的量子硬件或云端后端。
 
-## 相对 1.0 可能影响你的变更
+## 相对最初版本可能影响你的变更
 
-- **CNOT 的结果不同了，因为旧结果是错的。** 1.0 混用了两种量子比特顺序，导致把单量子比特门与 CNOT 组合的电路给出错误的状态（见 `docs/AUDIT.md`，发现 Q1）。
-- `QuantumSimulator` 从 `main.py` 移到了 `quantum_lab`。1.0 的方法（`apply_gate`、`get_probabilities`、`get_amplitudes`、`measure`、`reset`、`_expand_gate`、`_create_cnot_matrix`）均保留。无效输入现在会抛出 `ValueError`/`TypeError`，不再被悄悄接受；`state` 为只读；非幺正矩阵会被拒绝。
+- **CNOT 的结果不同了，因为旧结果是错的。** 最初版本混用了两种量子比特顺序，导致把单量子比特门与 CNOT 组合的电路给出错误的状态（见 `docs/AUDIT.md`，发现 Q1）。
+- `QuantumSimulator` 从 `main.py` 移到了 `quantum_lab`。最初的方法（`apply_gate`、`get_probabilities`、`get_amplitudes`、`measure`、`reset`、`_expand_gate`、`_create_cnot_matrix`）均保留。无效输入现在会抛出 `ValueError`/`TypeError`，不再被悄悄接受；`state` 为只读；非幺正矩阵会被拒绝。
 - 测量直方图在点击 *Run Measurement* 后出现，不再在每次交互时重新生成。
 - 图表改用 Plotly，不再使用 Matplotlib。*Save …* 按钮现在下载交互式 HTML；PNG 导出位于每个图表的工具栏中。
 - 已从 `requirements.txt` 中移除 `matplotlib` 和未使用的 `qiskit`，并添加了 `plotly`。
@@ -324,7 +324,7 @@ python benchmarks/bench_gates.py
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>2.0 版的 AI 助手</sub>
+      <sub>AI 助手</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ python benchmarks/bench_gates.py
 
 以 [MIT 许可证](LICENSE) 发布，Copyright (c) 2025 rasidi3112。许可证文件未作改动。
 
-Mini Quantum Lab 由 [Rasidi](https://github.com/rasidi3112) 创建，他编写了最初的应用、界面和翻译。2.0 版（模拟核心、测试、可视化和新增功能）在此基础上构建。
+Mini Quantum Lab 由 [Rasidi](https://github.com/rasidi3112) 创建，他编写了最初的应用、界面和翻译。当前版本（模拟核心、测试、可视化和新增功能）在此基础上构建。

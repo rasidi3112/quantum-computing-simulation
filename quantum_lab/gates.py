@@ -49,7 +49,7 @@ def phase(lam: float) -> np.ndarray:
 @dataclass(frozen=True)
 class GateSpec:
     gate_id: str  #: short identifier used in circuits and diagrams, e.g. ``"H"``
-    name: str  #: display name (kept identical to Mini Quantum Lab 1.0)
+    name: str  #: display name (kept identical to the original Mini Quantum Lab)
     matrix: np.ndarray
 
 

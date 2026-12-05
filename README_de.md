@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>Ein interaktiver, getesteter Quantencomputer-Simulator zum Lernen</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab ist eine Lern-Webanwendung zum Erkunden der Grundlagen des Quantencomputings: kleine Schaltkreise Gatter für Gatter aufbauen, den Zustandsvektor beobachten, jedes Qubit auf einer Bloch-Kugel betrachten, messen, Rauschen hinzufügen und einige Lehrbuchprotokolle und -algorithmen ausführen.
 
-Version 2.0 behält Aussehen und Arbeitsablauf des ursprünglichen Projekts bei und ersetzt, was darunter liegt: ein eigenes, mit Unit-Tests abgesichertes Simulationspaket mit einer einzigen dokumentierten Qubit-Reihenfolge, physikalisch konsistenter Messung und neuen Visualisierungen. Das Audit, das die Änderungen veranlasst hat, steht in [`docs/AUDIT.md`](docs/AUDIT.md).
+Die aktuelle Version behält Aussehen und Arbeitsablauf des ursprünglichen Projekts bei und ersetzt, was darunter liegt: ein eigenes, mit Unit-Tests abgesichertes Simulationspaket mit einer einzigen dokumentierten Qubit-Reihenfolge, physikalisch konsistenter Messung und neuen Visualisierungen. Das Audit, das die Änderungen veranlasst hat, steht in [`docs/AUDIT.md`](docs/AUDIT.md).
 
 > Dieses Projekt orientiert sich am visuellen Stil von Werkzeugen wie IBM Quantum Composer und Qiskit. Es ist ein unabhängiges Lernprojekt und **steht in keiner Verbindung zu IBM und wird nicht von IBM unterstützt**, ebenso wenig von anderen Quantencomputing-Organisationen. Es simuliert ideale und verrauschte Qubits auf einem klassischen Computer und verbindet sich nicht mit Quantenhardware.
 
@@ -201,7 +201,7 @@ Die Python-API bietet zusätzlich `rx`, `ry`, `rz`, `phase`, beliebige Unitäre 
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ Geprüfte Kombinationen: Python 3.11 + NumPy 1.26.4 / Streamlit 1.50.0 / Plotly 
 | Harte Grenze im Code | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | Grenze in der Oberfläche | 6 qubits | 6 qubits |
 
-Version 1.0 baute für jedes Gatter eine dichte 2ⁿ × 2ⁿ-Matrix; 2.0 kontrahiert das Gatter mit dem Zustandstensor. Gemessen mit `benchmarks/bench_gates.py` (ein Hadamard, bester von mehreren Läufen, eine einzelne Maschine; als Richtwert zu verstehen):
+Die ursprüngliche Version baute für jedes Gatter eine dichte 2ⁿ × 2ⁿ-Matrix; die aktuelle Version kontrahiert das Gatter mit dem Zustandstensor. Gemessen mit `benchmarks/bench_gates.py` (ein Hadamard, bester von mehreren Läufen, eine einzelne Maschine; als Richtwert zu verstehen):
 
-| Qubits | Dichte Matrix (1.0) | Kontraktion (2.0) | Verhältnis |
+| Qubits | Dichte Matrix | Kontraktion | Verhältnis |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ An der alten Grenze von drei Qubits gibt es keine Beschleunigung (die Eingabepr�
 - Der Schaltkreis lässt sich nur erweitern (kein Rückgängig, keine Bearbeitung, kein Drag-and-drop).
 - Das Schaltkreisdiagramm ist Text in fester Zeichenbreite; sehr lange Schaltkreise scrollen horizontal.
 - Arabisch ist übersetzt, aber das Seitenlayout wird nicht von rechts nach links gespiegelt.
-- Die 80 in 2.0 hinzugefügten Zeichenketten wurden ohne Prüfung durch Muttersprachler übersetzt; Korrekturen sind willkommen.
+- Die 80 neueren Zeichenketten der Oberfläche wurden ohne Prüfung durch Muttersprachler übersetzt; Korrekturen sind willkommen.
 - Keine Verbindung zu echter Quantenhardware oder Cloud-Backends.
 
-## Änderungen gegenüber 1.0, die Sie betreffen können
+## Änderungen gegenüber der ursprünglichen Version, die Sie betreffen können
 
-- **CNOT-Ergebnisse weichen ab, weil die alten falsch waren.** Version 1.0 vermischte zwei Qubit-Reihenfolgen, sodass Schaltkreise aus Ein-Qubit-Gattern und CNOT falsche Zustände lieferten (siehe `docs/AUDIT.md`, Befund Q1).
-- `QuantumSimulator` ist von `main.py` nach `quantum_lab` umgezogen. Die Methoden aus 1.0 (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) bleiben erhalten. Ungültige Eingaben lösen jetzt `ValueError`/`TypeError` aus, statt stillschweigend akzeptiert zu werden, `state` ist schreibgeschützt und nicht unitäre Matrizen werden abgelehnt.
+- **CNOT-Ergebnisse weichen ab, weil die alten falsch waren.** Die ursprüngliche Version vermischte zwei Qubit-Reihenfolgen, sodass Schaltkreise aus Ein-Qubit-Gattern und CNOT falsche Zustände lieferten (siehe `docs/AUDIT.md`, Befund Q1).
+- `QuantumSimulator` ist von `main.py` nach `quantum_lab` umgezogen. Die ursprünglichen Methoden (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) bleiben erhalten. Ungültige Eingaben lösen jetzt `ValueError`/`TypeError` aus, statt stillschweigend akzeptiert zu werden, `state` ist schreibgeschützt und nicht unitäre Matrizen werden abgelehnt.
 - Das Messhistogramm erscheint nach dem Drücken von *Run Measurement* und wird nicht mehr bei jeder Interaktion neu erzeugt.
 - Die Diagramme stammen von Plotly statt Matplotlib. Die Schaltflächen *Save …* laden jetzt interaktives HTML herunter; der PNG-Export befindet sich in der Werkzeugleiste jedes Diagramms.
 - `matplotlib` und das ungenutzte `qiskit` wurden aus `requirements.txt` entfernt; `plotly` wurde hinzugefügt.
@@ -324,7 +324,7 @@ Die `.devcontainer`-Konfiguration startet Streamlit mit deaktiviertem CORS- und 
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>KI-Assistent für Version 2.0</sub>
+      <sub>KI-Assistent</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ Die `.devcontainer`-Konfiguration startet Streamlit mit deaktiviertem CORS- und 
 
 Veröffentlicht unter der [MIT-Lizenz](LICENSE), Copyright (c) 2025 rasidi3112. Die Lizenzdatei ist unverändert.
 
-Mini Quantum Lab wurde von [Rasidi](https://github.com/rasidi3112) geschaffen, der die ursprüngliche Anwendung, Oberfläche und Übersetzungen geschrieben hat. Version 2.0 (Simulationskern, Tests, Visualisierungen und die neuen Funktionen) baut auf dieser Arbeit auf.
+Mini Quantum Lab wurde von [Rasidi](https://github.com/rasidi3112) geschaffen, der die ursprüngliche Anwendung, Oberfläche und Übersetzungen geschrieben hat. Die aktuelle Version (Simulationskern, Tests, Visualisierungen und die neuen Funktionen) baut auf dieser Arbeit auf.

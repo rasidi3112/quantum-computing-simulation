@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>Trình mô phỏng điện toán lượng tử tương tác, đã được kiểm thử, dùng để học tập</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab là một ứng dụng web giáo dục để khám phá những điều cơ bản của điện toán lượng tử: dựng các mạch nhỏ từng cổng một, quan sát vectơ trạng thái, xem từng qubit trên mặt cầu Bloch, thực hiện phép đo, thêm nhiễu và chạy một vài giao thức, thuật toán kinh điển.
 
-Phiên bản 2.0 giữ nguyên giao diện và cách làm việc của dự án gốc nhưng thay phần bên dưới: một gói mô phỏng riêng có kiểm thử đơn vị, một quy ước thứ tự qubit duy nhất được ghi rõ, phép đo nhất quán về mặt vật lý và các hình trực quan mới. Bản đánh giá dẫn tới những thay đổi này nằm trong [`docs/AUDIT.md`](docs/AUDIT.md).
+Phiên bản hiện tại giữ nguyên giao diện và cách làm việc của dự án gốc nhưng thay phần bên dưới: một gói mô phỏng riêng có kiểm thử đơn vị, một quy ước thứ tự qubit duy nhất được ghi rõ, phép đo nhất quán về mặt vật lý và các hình trực quan mới. Bản đánh giá dẫn tới những thay đổi này nằm trong [`docs/AUDIT.md`](docs/AUDIT.md).
 
 > Dự án lấy cảm hứng từ phong cách trực quan của các công cụ như IBM Quantum Composer và Qiskit. Đây là một dự án giáo dục độc lập, **không liên kết với IBM và không được IBM bảo trợ**, cũng như bất kỳ tổ chức điện toán lượng tử nào khác. Dự án mô phỏng các qubit lý tưởng và có nhiễu trên máy tính cổ điển, không kết nối với phần cứng lượng tử.
 
@@ -201,7 +201,7 @@ API Python còn cung cấp `rx`, `ry`, `rz`, `phase`, các phép unita tùy ý t
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ Các tổ hợp đã kiểm chứng: Python 3.11 + NumPy 1.26.4 / Streamlit 1.50
 | Giới hạn cứng trong mã | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | Giới hạn trong giao diện | 6 qubits | 6 qubits |
 
-Phiên bản 1.0 dựng một ma trận đặc 2ⁿ × 2ⁿ cho mỗi cổng; 2.0 co cổng với tenxơ trạng thái. Đo bằng `benchmarks/bench_gates.py` (một cổng Hadamard, lần tốt nhất trong vài lần chạy, một máy; chỉ mang tính tham khảo):
+Phiên bản ban đầu dựng một ma trận đặc 2ⁿ × 2ⁿ cho mỗi cổng; phiên bản hiện tại co cổng với tenxơ trạng thái. Đo bằng `benchmarks/bench_gates.py` (một cổng Hadamard, lần tốt nhất trong vài lần chạy, một máy; chỉ mang tính tham khảo):
 
-| Qubits | Ma trận đặc (1.0) | Phép co (2.0) | Tỉ số |
+| Qubits | Ma trận đặc | Phép co | Tỉ số |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ Phiên bản 1.0 dựng một ma trận đặc 2ⁿ × 2ⁿ cho mỗi cổng; 2.
 - Mạch chỉ cho phép thêm vào (không hoàn tác, không chỉnh sửa, không kéo thả).
 - Sơ đồ mạch là văn bản đơn cách; mạch rất dài sẽ cuộn ngang.
 - Tiếng Ả Rập đã được dịch nhưng bố cục trang không được lật từ phải sang trái.
-- 80 chuỗi thêm vào ở 2.0 được dịch mà chưa qua người bản ngữ rà soát; rất hoan nghênh các chỉnh sửa.
+- 80 chuỗi giao diện mới hơn được dịch mà chưa qua người bản ngữ rà soát; rất hoan nghênh các chỉnh sửa.
 - Không kết nối với phần cứng lượng tử thật hay dịch vụ đám mây.
 
-## Những thay đổi so với 1.0 có thể ảnh hưởng tới bạn
+## Những thay đổi so với phiên bản ban đầu có thể ảnh hưởng tới bạn
 
-- **Kết quả CNOT khác đi vì kết quả cũ sai.** Bản 1.0 trộn hai thứ tự qubit, nên các mạch kết hợp cổng một qubit với CNOT cho trạng thái sai (xem `docs/AUDIT.md`, phát hiện Q1).
-- `QuantumSimulator` chuyển từ `main.py` sang `quantum_lab`. Các phương thức của bản 1.0 (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) được giữ lại. Đầu vào không hợp lệ giờ phát sinh `ValueError`/`TypeError` thay vì được chấp nhận âm thầm, `state` chỉ đọc và ma trận không unita bị từ chối.
+- **Kết quả CNOT khác đi vì kết quả cũ sai.** Bản ban đầu trộn hai thứ tự qubit, nên các mạch kết hợp cổng một qubit với CNOT cho trạng thái sai (xem `docs/AUDIT.md`, phát hiện Q1).
+- `QuantumSimulator` chuyển từ `main.py` sang `quantum_lab`. Các phương thức ban đầu (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) được giữ lại. Đầu vào không hợp lệ giờ phát sinh `ValueError`/`TypeError` thay vì được chấp nhận âm thầm, `state` chỉ đọc và ma trận không unita bị từ chối.
 - Biểu đồ tần suất phép đo xuất hiện sau khi nhấn *Run Measurement* thay vì được tạo lại ở mỗi tương tác.
 - Biểu đồ dùng Plotly thay cho Matplotlib. Các nút *Save …* giờ tải về HTML tương tác; xuất PNG nằm trên thanh công cụ của từng biểu đồ.
 - `matplotlib` và `qiskit` (không dùng tới) đã bị gỡ khỏi `requirements.txt`; `plotly` được thêm vào.
@@ -324,7 +324,7 @@ Cấu hình `.devcontainer` khởi động Streamlit với bảo vệ CORS và X
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>Trợ lý AI cho phiên bản 2.0</sub>
+      <sub>Trợ lý AI</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ Cấu hình `.devcontainer` khởi động Streamlit với bảo vệ CORS và X
 
 Phát hành theo [Giấy phép MIT](LICENSE), Copyright (c) 2025 rasidi3112. Tệp giấy phép không thay đổi.
 
-Mini Quantum Lab do [Rasidi](https://github.com/rasidi3112) tạo ra, người đã viết ứng dụng, giao diện và các bản dịch ban đầu. Phiên bản 2.0 (lõi mô phỏng, kiểm thử, trực quan hóa và các tính năng bổ sung) được xây dựng trên công trình đó.
+Mini Quantum Lab do [Rasidi](https://github.com/rasidi3112) tạo ra, người đã viết ứng dụng, giao diện và các bản dịch ban đầu. Phiên bản hiện tại (lõi mô phỏng, kiểm thử, trực quan hóa và các tính năng bổ sung) được xây dựng trên công trình đó.

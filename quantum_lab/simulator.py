@@ -148,7 +148,7 @@ class QuantumSimulator:
         else:
             self.apply(gate_matrix, [target_qubit])
 
-    # Reference implementations (dense matrices), kept under their 1.0 names.
+    # Reference implementations (dense matrices), kept under their original names.
     def _expand_gate(self, gate: np.ndarray, target: int) -> np.ndarray:
         return gates.expand_gate(gate, target, self.num_qubits)
 

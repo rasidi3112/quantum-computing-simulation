@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>Öğrenmek için etkileşimli ve test edilmiş bir kuantum hesaplama simülatörü</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab, kuantum hesaplamanın temellerini keşfetmek için hazırlanmış eğitsel bir web uygulamasıdır: küçük devreleri kapı kapı kurabilir, durum vektörünü izleyebilir, her kübiti Bloch küresinde görebilir, ölçüm yapabilir, gürültü ekleyebilir ve birkaç ders kitabı protokolü ile algoritmasını çalıştırabilirsiniz.
 
-Sürüm 2.0, özgün projenin görünümünü ve iş akışını korur, altındaki yapıyı ise yeniler: birim testleri olan ayrı bir simülasyon paketi, belgelenmiş tek bir kübit sıralama kuralı, fiziksel olarak tutarlı ölçüm ve yeni görselleştirmeler. Değişikliklere yol açan denetim [`docs/AUDIT.md`](docs/AUDIT.md) dosyasındadır.
+Güncel sürüm, özgün projenin görünümünü ve iş akışını korur, altındaki yapıyı ise yeniler: birim testleri olan ayrı bir simülasyon paketi, belgelenmiş tek bir kübit sıralama kuralı, fiziksel olarak tutarlı ölçüm ve yeni görselleştirmeler. Değişikliklere yol açan denetim [`docs/AUDIT.md`](docs/AUDIT.md) dosyasındadır.
 
 > Bu proje, IBM Quantum Composer ve Qiskit gibi araçların görsel tarzından esinlenmiştir. Bağımsız bir eğitim projesidir ve **IBM ile bağlantılı değildir, IBM tarafından da desteklenmemektedir**; başka bir kuantum hesaplama kuruluşuyla da ilişkisi yoktur. İdeal ve gürültülü kübitleri klasik bir bilgisayarda simüle eder; kuantum donanımına bağlanmaz.
 
@@ -201,7 +201,7 @@ Python API'si ayrıca `rx`, `ry`, `rz`, `phase`, herhangi bir kübit listesi üz
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ Doğrulanan birleşimler: Python 3.11 + NumPy 1.26.4 / Streamlit 1.50.0 / Plotly
 | Koddaki kesin sınır | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | Arayüzdeki sınır | 6 qubits | 6 qubits |
 
-Sürüm 1.0 her kapı için yoğun bir 2ⁿ × 2ⁿ matris kuruyordu; 2.0 kapıyı durum tensörüyle daraltır. `benchmarks/bench_gates.py` ile ölçülmüştür (tek Hadamard, birkaç çalıştırmanın en iyisi, tek makine; yaklaşık değer olarak değerlendirin):
+Özgün sürüm her kapı için yoğun bir 2ⁿ × 2ⁿ matris kuruyordu; güncel sürüm kapıyı durum tensörüyle daraltır. `benchmarks/bench_gates.py` ile ölçülmüştür (tek Hadamard, birkaç çalıştırmanın en iyisi, tek makine; yaklaşık değer olarak değerlendirin):
 
-| Qubits | Yoğun matris (1.0) | Daraltma (2.0) | Oran |
+| Qubits | Yoğun matris | Daraltma | Oran |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ Eski üç kübit sınırında hızlanma yoktur (girdi doğrulaması birkaç mikr
 - Devreye yalnızca ekleme yapılabilir (geri alma, düzenleme, sürükle bırak yoktur).
 - Devre şeması eş aralıklı metindir; çok uzun devreler yatay kayar.
 - Arapça çevrilmiştir ancak sayfa düzeni sağdan sola yansıtılmaz.
-- 2.0'da eklenen 80 metin, ana dili konuşurlarının incelemesi olmadan çevrilmiştir; düzeltmeler memnuniyetle karşılanır.
+- Arayüze sonradan eklenen 80 metin, ana dili konuşurlarının incelemesi olmadan çevrilmiştir; düzeltmeler memnuniyetle karşılanır.
 - Gerçek kuantum donanımına veya bulut altyapılarına bağlantı yoktur.
 
-## 1.0'dan bu yana sizi etkileyebilecek değişiklikler
+## Özgün sürümden bu yana sizi etkileyebilecek değişiklikler
 
-- **CNOT sonuçları farklıdır çünkü eskileri yanlıştı.** 1.0 iki kübit sıralamasını karıştırıyordu; bu yüzden tek kübit kapılarını CNOT ile birleştiren devreler hatalı durumlar veriyordu (bkz. `docs/AUDIT.md`, bulgu Q1).
-- `QuantumSimulator`, `main.py` dosyasından `quantum_lab` paketine taşındı. 1.0'daki yöntemleri (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) korunmuştur. Geçersiz girdi artık sessizce kabul edilmek yerine `ValueError`/`TypeError` üretir, `state` salt okunurdur ve üniter olmayan matrisler reddedilir.
+- **CNOT sonuçları farklıdır çünkü eskileri yanlıştı.** Özgün sürüm iki kübit sıralamasını karıştırıyordu; bu yüzden tek kübit kapılarını CNOT ile birleştiren devreler hatalı durumlar veriyordu (bkz. `docs/AUDIT.md`, bulgu Q1).
+- `QuantumSimulator`, `main.py` dosyasından `quantum_lab` paketine taşındı. Özgün yöntemleri (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) korunmuştur. Geçersiz girdi artık sessizce kabul edilmek yerine `ValueError`/`TypeError` üretir, `state` salt okunurdur ve üniter olmayan matrisler reddedilir.
 - Ölçüm histogramı her etkileşimde yeniden üretilmek yerine *Run Measurement* düğmesine basıldıktan sonra görünür.
 - Grafikler Matplotlib yerine Plotly ile çizilir. *Save …* düğmeleri artık etkileşimli HTML indirir; PNG dışa aktarma her grafiğin araç çubuğundadır.
 - `matplotlib` ve kullanılmayan `qiskit`, `requirements.txt` dosyasından çıkarıldı; `plotly` eklendi.
@@ -324,7 +324,7 @@ Bağımlılıklar `requirements.txt` dosyasından kurulur; gizli anahtar ya da o
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>Sürüm 2.0 için yapay zekâ asistanı</sub>
+      <sub>Yapay zekâ asistanı</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ Bağımlılıklar `requirements.txt` dosyasından kurulur; gizli anahtar ya da o
 
 [MIT Lisansı](LICENSE) ile yayımlanmıştır, Copyright (c) 2025 rasidi3112. Lisans dosyası değiştirilmemiştir.
 
-Mini Quantum Lab, özgün uygulamayı, arayüzü ve çevirileri yazan [Rasidi](https://github.com/rasidi3112) tarafından oluşturulmuştur. Sürüm 2.0 (simülasyon çekirdeği, testler, görselleştirmeler ve eklenen özellikler) bu çalışmanın üzerine kuruludur.
+Mini Quantum Lab, özgün uygulamayı, arayüzü ve çevirileri yazan [Rasidi](https://github.com/rasidi3112) tarafından oluşturulmuştur. Güncel sürüm (simülasyon çekirdeği, testler, görselleştirmeler ve eklenen özellikler) bu çalışmanın üzerine kuruludur.

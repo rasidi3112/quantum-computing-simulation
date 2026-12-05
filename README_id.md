@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>Simulator komputasi kuantum interaktif dan teruji untuk belajar</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab adalah aplikasi web edukatif untuk menjelajahi dasar-dasar komputasi kuantum: menyusun sirkuit kecil gate demi gate, mengamati state vector, melihat setiap qubit pada Bloch sphere, melakukan pengukuran, menambahkan noise, serta menjalankan beberapa protokol dan algoritma buku teks.
 
-Versi 2.0 mempertahankan tampilan dan alur kerja proyek asli, tetapi mengganti bagian dalamnya: paket simulasi terpisah yang diuji unit, satu konvensi urutan qubit yang terdokumentasi, pengukuran yang konsisten secara fisika, dan visualisasi baru. Audit yang melatarbelakangi perubahan ini ada di [`docs/AUDIT.md`](docs/AUDIT.md).
+Versi saat ini mempertahankan tampilan dan alur kerja proyek asli, tetapi mengganti bagian dalamnya: paket simulasi terpisah yang diuji unit, satu konvensi urutan qubit yang terdokumentasi, pengukuran yang konsisten secara fisika, dan visualisasi baru. Audit yang melatarbelakangi perubahan ini ada di [`docs/AUDIT.md`](docs/AUDIT.md).
 
 > Proyek ini terinspirasi gaya visual alat seperti IBM Quantum Composer dan Qiskit. Ini adalah proyek edukasi independen dan **tidak berafiliasi dengan maupun didukung oleh IBM** atau organisasi komputasi kuantum lain. Proyek ini mensimulasikan qubit ideal dan ber-noise pada komputer klasik dan tidak terhubung ke perangkat keras kuantum.
 
@@ -201,7 +201,7 @@ API Python juga menyediakan `rx`, `ry`, `rz`, `phase`, uniter sembarang pada daf
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ Kombinasi yang terverifikasi: Python 3.11 + NumPy 1.26.4 / Streamlit 1.50.0 / Pl
 | Batas keras di kode | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | Batas di antarmuka | 6 qubits | 6 qubits |
 
-Versi 1.0 membangun matriks padat 2ⁿ × 2ⁿ untuk setiap gate; versi 2.0 mengontraksikan gate dengan tensor state. Diukur dengan `benchmarks/bench_gates.py` (satu Hadamard, terbaik dari beberapa kali jalan, satu mesin; anggap indikatif):
+Versi awal membangun matriks padat 2ⁿ × 2ⁿ untuk setiap gate; versi saat ini mengontraksikan gate dengan tensor state. Diukur dengan `benchmarks/bench_gates.py` (satu Hadamard, terbaik dari beberapa kali jalan, satu mesin; anggap indikatif):
 
-| Qubits | Matriks padat (1.0) | Kontraksi (2.0) | Rasio |
+| Qubits | Matriks padat | Kontraksi | Rasio |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ Pada batas lama tiga qubit tidak ada percepatan (validasi input memakan beberapa
 - Sirkuit hanya bisa ditambah (tanpa undo, tanpa penyuntingan, tanpa drag and drop).
 - Diagram sirkuit berupa teks monospace; sirkuit yang sangat panjang bergulir secara horizontal.
 - Bahasa Arab diterjemahkan tetapi tata letak halaman tidak dicerminkan kanan-ke-kiri.
-- 80 string yang ditambahkan di 2.0 diterjemahkan tanpa tinjauan penutur asli; koreksi dipersilakan.
+- 80 string antarmuka yang lebih baru diterjemahkan tanpa tinjauan penutur asli; koreksi dipersilakan.
 - Tidak ada koneksi ke perangkat keras kuantum nyata atau back end cloud.
 
-## Perubahan dari 1.0 yang mungkin memengaruhi Anda
+## Perubahan dari versi awal yang mungkin memengaruhi Anda
 
-- **Hasil CNOT berbeda karena yang lama keliru.** Versi 1.0 mencampur dua urutan qubit, sehingga sirkuit yang menggabungkan gate satu qubit dengan CNOT memberi state yang salah (lihat `docs/AUDIT.md`, temuan Q1).
-- `QuantumSimulator` pindah dari `main.py` ke `quantum_lab`. Metode 1.0 (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) dipertahankan. Input tidak valid kini memunculkan `ValueError`/`TypeError` alih-alih diterima diam-diam, `state` hanya-baca, dan matriks non-uniter ditolak.
+- **Hasil CNOT berbeda karena yang lama keliru.** Versi awal mencampur dua urutan qubit, sehingga sirkuit yang menggabungkan gate satu qubit dengan CNOT memberi state yang salah (lihat `docs/AUDIT.md`, temuan Q1).
+- `QuantumSimulator` pindah dari `main.py` ke `quantum_lab`. Metode lamanya (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`) dipertahankan. Input tidak valid kini memunculkan `ValueError`/`TypeError` alih-alih diterima diam-diam, `state` hanya-baca, dan matriks non-uniter ditolak.
 - Histogram pengukuran muncul setelah menekan *Run Measurement*, tidak lagi dibuat ulang pada setiap interaksi.
 - Grafik memakai Plotly, bukan Matplotlib. Tombol *Save …* kini mengunduh HTML interaktif; ekspor PNG ada di toolbar tiap grafik.
 - `matplotlib` dan `qiskit` yang tidak terpakai dihapus dari `requirements.txt`; `plotly` ditambahkan.
@@ -324,7 +324,7 @@ Konfigurasi `.devcontainer` menjalankan Streamlit dengan proteksi CORS dan XSRF 
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>Asisten AI untuk versi 2.0</sub>
+      <sub>Asisten AI</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ Konfigurasi `.devcontainer` menjalankan Streamlit dengan proteksi CORS dan XSRF 
 
 Dirilis di bawah [Lisensi MIT](LICENSE), Copyright (c) 2025 rasidi3112. Berkas lisensi tidak diubah.
 
-Mini Quantum Lab dibuat oleh [Rasidi](https://github.com/rasidi3112), yang menulis aplikasi, antarmuka, dan terjemahan aslinya. Versi 2.0 (inti simulasi, tes, visualisasi, dan fitur tambahan) dibangun di atas karya tersebut.
+Mini Quantum Lab dibuat oleh [Rasidi](https://github.com/rasidi3112), yang menulis aplikasi, antarmuka, dan terjemahan aslinya. Versi saat ini (inti simulasi, tes, visualisasi, dan fitur tambahan) dibangun di atas karya tersebut.

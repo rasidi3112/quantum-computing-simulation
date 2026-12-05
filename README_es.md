@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Mini Quantum Lab 2.0</h1>
+<h1 align="center">Mini Quantum Lab</h1>
 
 <p align="center">
   <b>Un simulador de computación cuántica interactivo y probado para aprender</b><br>
@@ -44,7 +44,7 @@
 
 Mini Quantum Lab es una aplicación web educativa para explorar los fundamentos de la computación cuántica: construir pequeños circuitos puerta a puerta, observar el vector de estado, ver cada qubit en una esfera de Bloch, medir, añadir ruido y ejecutar algunos protocolos y algoritmos de libro de texto.
 
-La versión 2.0 conserva el aspecto y el flujo de trabajo del proyecto original y sustituye lo que hay debajo: un paquete de simulación independiente con pruebas unitarias, una única convención documentada de ordenación de qubits, una medición físicamente coherente y nuevas visualizaciones. La auditoría que motivó los cambios está en [`docs/AUDIT.md`](docs/AUDIT.md).
+La versión actual conserva el aspecto y el flujo de trabajo del proyecto original y sustituye lo que hay debajo: un paquete de simulación independiente con pruebas unitarias, una única convención documentada de ordenación de qubits, una medición físicamente coherente y nuevas visualizaciones. La auditoría que motivó los cambios está en [`docs/AUDIT.md`](docs/AUDIT.md).
 
 > Este proyecto se inspira en el estilo visual de herramientas como IBM Quantum Composer y Qiskit. Es un proyecto educativo independiente y **no está afiliado a IBM ni cuenta con su respaldo**, ni con el de ninguna otra organización de computación cuántica. Simula qubits ideales y con ruido en un ordenador clásico; no se conecta a hardware cuántico.
 
@@ -201,7 +201,7 @@ La API de Python ofrece además `rx`, `ry`, `rz`, `phase`, unitarias arbitrarias
 quantum-computing-simulation/
 ├── main.py                  Streamlit interface (widgets, session state, layout)
 ├── translations.py          original 54 keys × 15 languages + lookup helpers
-├── translations_extra.py    80 keys added in 2.0 × 15 languages
+├── translations_extra.py    80 additional keys × 15 languages
 ├── quantum_lab/             simulation core, no Streamlit imports
 │   ├── gates.py             gate matrices, unitarity check, dense reference expansions
 │   ├── simulator.py         QuantumSimulator (state vector)
@@ -215,7 +215,7 @@ quantum-computing-simulation/
 │   └── visualization.py     Plotly figures
 ├── tests/                   pytest suite (500 tests)
 ├── benchmarks/bench_gates.py
-├── docs/AUDIT.md            audit of version 1.0
+├── docs/AUDIT.md            audit of the original version
 ├── assets/                  screenshots
 ├── requirements.txt         runtime dependencies
 └── requirements-dev.txt     + pytest, ruff
@@ -262,9 +262,9 @@ Combinaciones verificadas: Python 3.11 + NumPy 1.26.4 / Streamlit 1.50.0 / Plotl
 | Límite estricto en el código | `MAX_QUBITS = 20` (16 MiB) | `MAX_DENSITY_QUBITS = 10` (16 MiB) |
 | Límite en la interfaz | 6 qubits | 6 qubits |
 
-La versión 1.0 construía una matriz densa 2ⁿ × 2ⁿ para cada puerta; la 2.0 contrae la puerta con el tensor de estado. Medido con `benchmarks/bench_gates.py` (una Hadamard, la mejor de varias ejecuciones, una sola máquina; tómese como orientativo):
+La versión original construía una matriz densa 2ⁿ × 2ⁿ para cada puerta; la actual contrae la puerta con el tensor de estado. Medido con `benchmarks/bench_gates.py` (una Hadamard, la mejor de varias ejecuciones, una sola máquina; tómese como orientativo):
 
-| Qubits | Matriz densa (1.0) | Contracción (2.0) | Relación |
+| Qubits | Matriz densa | Contracción | Relación |
 |---|---|---|---|
 | 3 | 35 µs | 40 µs | 0.9× |
 | 6 | 100 µs | 43 µs | 2× |
@@ -283,13 +283,13 @@ En el antiguo límite de tres qubits no hay aceleración (la validación de entr
 - El circuito solo admite añadir (sin deshacer, sin edición, sin arrastrar y soltar).
 - El diagrama del circuito es texto monoespaciado; los circuitos muy largos se desplazan horizontalmente.
 - El árabe está traducido, pero el diseño de la página no se refleja de derecha a izquierda.
-- Las 80 cadenas añadidas en la 2.0 se tradujeron sin revisión de hablantes nativos; se agradecen correcciones.
+- Las 80 cadenas más recientes de la interfaz se tradujeron sin revisión de hablantes nativos; se agradecen correcciones.
 - No hay conexión con hardware cuántico real ni con servicios en la nube.
 
-## Cambios respecto a la 1.0 que pueden afectarle
+## Cambios respecto a la versión original que pueden afectarle
 
-- **Los resultados de CNOT difieren porque los antiguos eran incorrectos.** La 1.0 mezclaba dos ordenaciones de qubits, por lo que los circuitos que combinaban puertas de un qubit con CNOT daban estados erróneos (véase `docs/AUDIT.md`, hallazgo Q1).
-- `QuantumSimulator` pasó de `main.py` a `quantum_lab`. Se conservan sus métodos de la 1.0 (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`). Las entradas no válidas ahora lanzan `ValueError`/`TypeError` en lugar de aceptarse en silencio, `state` es de solo lectura y se rechazan las matrices no unitarias.
+- **Los resultados de CNOT difieren porque los antiguos eran incorrectos.** La versión original mezclaba dos ordenaciones de qubits, por lo que los circuitos que combinaban puertas de un qubit con CNOT daban estados erróneos (véase `docs/AUDIT.md`, hallazgo Q1).
+- `QuantumSimulator` pasó de `main.py` a `quantum_lab`. Se conservan sus métodos originales (`apply_gate`, `get_probabilities`, `get_amplitudes`, `measure`, `reset`, `_expand_gate`, `_create_cnot_matrix`). Las entradas no válidas ahora lanzan `ValueError`/`TypeError` en lugar de aceptarse en silencio, `state` es de solo lectura y se rechazan las matrices no unitarias.
 - El histograma de medición aparece tras pulsar *Run Measurement* en lugar de regenerarse en cada interacción.
 - Los gráficos son de Plotly en lugar de Matplotlib. Los botones *Save …* descargan ahora HTML interactivo; la exportación a PNG está en la barra de cada gráfico.
 - Se eliminaron `matplotlib` y `qiskit` (sin uso) de `requirements.txt`; se añadió `plotly`.
@@ -324,7 +324,7 @@ La configuración de `.devcontainer` inicia Streamlit con la protección CORS y 
     </td>
     <td align="center" width="200">
       <a href="https://github.com/claude"><img src="https://github.com/claude.png" width="80" alt="Claude"><br><b>Claude</b></a><br>
-      <sub>Asistente de IA para la versión 2.0</sub>
+      <sub>Asistente de IA</sub>
     </td>
   </tr>
 </table>
@@ -333,4 +333,4 @@ La configuración de `.devcontainer` inicia Streamlit con la protección CORS y 
 
 Publicado bajo la [Licencia MIT](LICENSE), Copyright (c) 2025 rasidi3112. El archivo de licencia no se ha modificado.
 
-Mini Quantum Lab fue creado por [Rasidi](https://github.com/rasidi3112), autor de la aplicación, la interfaz y las traducciones originales. La versión 2.0 (núcleo de simulación, pruebas, visualizaciones y funciones añadidas) se basa en ese trabajo.
+Mini Quantum Lab fue creado por [Rasidi](https://github.com/rasidi3112), autor de la aplicación, la interfaz y las traducciones originales. La versión actual (núcleo de simulación, pruebas, visualizaciones y funciones añadidas) se basa en ese trabajo.
